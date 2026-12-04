@@ -38,8 +38,8 @@
       "bytes": 7405
     },
     "app_bilingual.py": {
-      "sha256": "45231a00a4d311120622295975b94a0d74d2f10eedea1479e9b874c5ea1e778e",
-      "bytes": 16886
+      "sha256": "b76ceb42e5e1c074e9952146f4ffebc0fe5fe90db92b7a644909269e603c5e80",
+      "bytes": 17180
     },
     "architecture/change_unet.py": {
       "sha256": "33003faf1b4f90df39b3e0922125030826171222353ba20d703d4ab35a84ba24",

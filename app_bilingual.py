@@ -2,11 +2,17 @@
 import time
 import json
 import html
+import importlib
 from datetime import datetime
 from pathlib import Path
 import streamlit as st
 from pipeline_rtc import catalogue, infer, load_model, model_signature, source_images, EXPORT_VERSION
 from functools import partial
+import bilingual_support
+# The SDK executes this file from source. During a live update Python may still
+# hold the preceding support module, which predates the regional message helper.
+if not hasattr(bilingual_support, 'case_message'):
+    importlib.reload(bilingual_support)
 from bilingual_support import translate, area_name, local_date, localized_map, localized_bundle, message, case_message, radar_legend
 ROOT = Path(__file__).resolve().parent
 if st.query_params.get('demo') == '1' and not st.session_state.get('client_demo_initialized'):
