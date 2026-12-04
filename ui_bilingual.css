@@ -18,9 +18,10 @@ body:has(.st-key-app-header) [data-testid="stExpandSidebarButton"]:focus-within 
  body:has(.st-key-app-header) [data-testid="stExpandSidebarButton"] { opacity:1; background:#e0f2f1; }
 }
 /* Equal tracks keep translated area names aligned in both languages. */
-:is(.st-key-area_vi,.st-key-area_en), :is(.st-key-area_vi,.st-key-area_en) [data-testid="stButtonGroup"] { width:100%; }
-:is(.st-key-area_vi,.st-key-area_en) [role="radiogroup"] { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; }
-:is(.st-key-area_vi,.st-key-area_en) [role="radiogroup"] > * { width:100%; min-width:0; margin:0; justify-content:center; }
+.st-key-sidebar-scope [data-testid="stButtonGroup"] { width:100%; }
+.st-key-sidebar-scope [role="radiogroup"] { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; }
+.st-key-sidebar-scope [role="radiogroup"]:has(> :only-child) { grid-template-columns:minmax(0,1fr); }
+.st-key-sidebar-scope [role="radiogroup"] > * { width:100%; min-width:0; margin:0; justify-content:center; }
 
 .st-key-app-header { padding:0 0 .2rem; margin:0; border:0; }
 .st-key-app-header h1 { line-height:1.4; margin:0; padding:0; }

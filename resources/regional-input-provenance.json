@@ -1,0 +1,62 @@
+{
+  "EMSR848-3/cloudmask/EMSR848-3-58_cloudmask_pre_20250302T030539.tif": {
+    "url": "https://huggingface.co/datasets/links-ads/geoid-flood/resolve/15db1cc0babbe3e570aa9fb582823c533504c971/geoid-flood/shards/train/cloudmask/train-cloudmask-00000-of-00001.tar",
+    "revision": "15db1cc0babbe3e570aa9fb582823c533504c971",
+    "member": "EMSR848-3/cloudmask/EMSR848-3-58_cloudmask_pre_20250302T030539.tif",
+    "shard_sha256": "76691469f4380d9761aab37b84b7fd467ca3830e2a4c58f3a68484e0ceb73672",
+    "integrity": "Full archive SHA-256 verified",
+    "file": "resources/inputs/EMSR848-3-58_cloudmask_pre_20250302T030539.tif",
+    "bytes": 3603,
+    "sha256": "8b368f422be869e002febd6c98c502b18e25392c4cd822bacb04f9730a2ab9bb"
+  },
+  "EMSR848-7/cloudmask/EMSR848-7-26_cloudmask_pre_20250424T000000.tif": {
+    "url": "https://huggingface.co/datasets/links-ads/geoid-flood/resolve/15db1cc0babbe3e570aa9fb582823c533504c971/geoid-flood/shards/train/cloudmask/train-cloudmask-00000-of-00001.tar",
+    "revision": "15db1cc0babbe3e570aa9fb582823c533504c971",
+    "member": "EMSR848-7/cloudmask/EMSR848-7-26_cloudmask_pre_20250424T000000.tif",
+    "shard_sha256": "76691469f4380d9761aab37b84b7fd467ca3830e2a4c58f3a68484e0ceb73672",
+    "integrity": "Full archive SHA-256 verified",
+    "file": "resources/inputs/EMSR848-7-26_cloudmask_pre_20250424T000000.tif",
+    "bytes": 2420,
+    "sha256": "0661a034c7e276ce4415ef9c6768f397176367ec2ac1b5584eb9d31f5924d451"
+  },
+  "EMSR848-3/s1rtc/EMSR848-3-58_s1rtc_post_20251027T223608.tif": {
+    "url": "https://huggingface.co/datasets/links-ads/geoid-flood/resolve/15db1cc0babbe3e570aa9fb582823c533504c971/geoid-flood/shards/train/s1rtc/train-s1rtc-00026-of-00027.tar",
+    "revision": "15db1cc0babbe3e570aa9fb582823c533504c971",
+    "member": "EMSR848-3/s1rtc/EMSR848-3-58_s1rtc_post_20251027T223608.tif",
+    "offset": 721769984,
+    "integrity": "Pinned HTTPS TAR member; whole image archive not downloaded",
+    "file": "resources/inputs/EMSR848-3-58_s1rtc_post_20251027T223608.tif",
+    "bytes": 3461358,
+    "sha256": "d233b44f7e4855c8c01a95733047302db8751b755b26b910f132ac8795b526d2"
+  },
+  "EMSR848-7/s1rtc/EMSR848-7-26_s1rtc_post_20251026T224247.tif": {
+    "url": "https://huggingface.co/datasets/links-ads/geoid-flood/resolve/15db1cc0babbe3e570aa9fb582823c533504c971/geoid-flood/shards/train/s1rtc/train-s1rtc-00026-of-00027.tar",
+    "revision": "15db1cc0babbe3e570aa9fb582823c533504c971",
+    "member": "EMSR848-7/s1rtc/EMSR848-7-26_s1rtc_post_20251026T224247.tif",
+    "offset": 1345300480,
+    "integrity": "Pinned HTTPS TAR member; whole image archive not downloaded",
+    "file": "resources/inputs/EMSR848-7-26_s1rtc_post_20251026T224247.tif",
+    "bytes": 3284928,
+    "sha256": "fdbf4d992b61c6a428025e22426a8cc8dc3d52c738ff2d7c9594ebd6859d703b"
+  },
+  "EMSR848-3/s2l2a/EMSR848-3-58_s2l2a_pre_20250302T030539.tif": {
+    "url": "https://huggingface.co/datasets/links-ads/geoid-flood/resolve/15db1cc0babbe3e570aa9fb582823c533504c971/geoid-flood/shards/train/s2l2a/train-s2l2a-00042-of-00044.tar",
+    "revision": "15db1cc0babbe3e570aa9fb582823c533504c971",
+    "member": "EMSR848-3/s2l2a/EMSR848-3-58_s2l2a_pre_20250302T030539.tif",
+    "offset": 1350701568,
+    "integrity": "Pinned HTTPS TAR member; whole image archive not downloaded",
+    "file": "resources/inputs/EMSR848-3-58_s2l2a_pre_20250302T030539.tif",
+    "bytes": 12210298,
+    "sha256": "c94545aa119778c228b662e5561efa9594aa36082342fa728d91dc9596bab85d"
+  },
+  "EMSR848-7/s2l2a/EMSR848-7-26_s2l2a_pre_20250424T000000.tif": {
+    "url": "https://huggingface.co/datasets/links-ads/geoid-flood/resolve/15db1cc0babbe3e570aa9fb582823c533504c971/geoid-flood/shards/train/s2l2a/train-s2l2a-00043-of-00044.tar",
+    "revision": "15db1cc0babbe3e570aa9fb582823c533504c971",
+    "member": "EMSR848-7/s2l2a/EMSR848-7-26_s2l2a_pre_20250424T000000.tif",
+    "offset": 380767744,
+    "integrity": "Pinned HTTPS TAR member; whole image archive not downloaded",
+    "file": "resources/inputs/EMSR848-7-26_s2l2a_pre_20250424T000000.tif",
+    "bytes": 12102057,
+    "sha256": "f52053e0501e2cbfe4ba17bd1b30b2787fd17184dbc6a7cc5097531d06af7479"
+  }
+}

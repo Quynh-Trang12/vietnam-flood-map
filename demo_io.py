@@ -3,6 +3,7 @@ import hashlib
 import io
 import json
 import sys
+from datetime import datetime
 from functools import lru_cache
 from pathlib import Path
 
@@ -47,8 +48,20 @@ def catalogue():
     path=ROOT/'data/eligible_vietnam_cases.json'
     if not path.is_file():return []
     rows=json.loads(path.read_text(encoding='utf-8'))
-    return [row for row in rows if row['country']=='Việt Nam'
-            and row['admission']=='passed_input_qa' and 0<row['gap_days']<=30]
+    cases = []
+    for row in rows:
+        if row['country'] != 'Việt Nam':
+            continue
+        if row['admission'] == 'passed_input_qa' and 0 < row['gap_days'] <= 30:
+            cases.append(row)
+        elif row['admission'] == 'passed_rtc_input_qa':
+            # Fusion consumes pre-event optical + post-event RTC, not a SAR pair.
+            # Keep the legacy SAR-pair admission unchanged for historical cases.
+            if (set(row.get('deployed_inputs', {})) == {'sar', 'optical', 'cloud'}
+                    and datetime.fromisoformat(row['optical_utc']) < datetime.fromisoformat(row['post_utc'])
+                    and all(Path(path).name in row['input_sha256'] for path in row['deployed_inputs'].values())):
+                cases.append(row)
+    return cases
 
 
 def geometry_key(profile):

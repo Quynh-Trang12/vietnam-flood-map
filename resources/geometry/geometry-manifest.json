@@ -11,6 +11,14 @@
     "529b75dcfb9da77def0ccb5f3d8f2ecef85bf6dbd0a3f2c7dd53b0b9c37bf903": {
       "sha256": "9006eef03167e41d7b437677b29fe9176aefe8ae1d8b681cb72a2021e7c9ad90",
       "file": "areas-529b75dcfb9da77def0ccb5f3d8f2ecef85bf6dbd0a3f2c7dd53b0b9c37bf903.npy"
+    },
+    "09eda5c5492536caac61d45b11ccbcbcf1d4de110a3529efc8cefdfff5c734e5": {
+      "sha256": "72d13b31011f5a086adb4115d9b6f286df52845b440aba84d9834cae77ae2c35",
+      "file": "areas-09eda5c5492536caac61d45b11ccbcbcf1d4de110a3529efc8cefdfff5c734e5.npy"
+    },
+    "48c1fec200fc20ca00805577dc784aedb6fc41c60a8ae7d57d713fea39ab41f9": {
+      "sha256": "cf3cc53b52f72ba19e90c3c6e02587cea00aa8031ba315eb2ce27ce01f50a426",
+      "file": "areas-48c1fec200fc20ca00805577dc784aedb6fc41c60a8ae7d57d713fea39ab41f9.npy"
     }
   }
 }

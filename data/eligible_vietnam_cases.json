@@ -202,5 +202,183 @@
       "optical": "resources/inputs/EMSR754-8-3_s2l2a_pre_20240810T032519.tif",
       "cloud": "resources/inputs/EMSR754-8-3_cloudmask_pre_20240810T032519.tif"
     }
+  },
+  {
+    "key": "EMSR848-7-26",
+    "event_id": "EMSR848",
+    "event_name": "Mưa lũ tháng 10/2025",
+    "event_name_en": "October 2025 flooding",
+    "country": "Việt Nam",
+    "place": "Huế",
+    "place_slug": "Hue",
+    "area_name": "Trung tâm và phía tây",
+    "area_name_en": "Centre and west",
+    "optical_utc": "2025-04-24T03:15:19+00:00",
+    "optical_local": "24/04/2025 10:15",
+    "post_utc": "2025-10-26T22:42:47+00:00",
+    "post_local": "27/10/2025 05:42",
+    "optical_radar_gap_days": 185.81074074074073,
+    "post_file": "EMSR848-7-26_s1rtc_post_20251026T224247.tif",
+    "bounds_wgs84": [
+      107.50897246757228,
+      16.377524655629188,
+      107.60600005470782,
+      16.471169957843305
+    ],
+    "footprint_wgs84": [
+      [
+        16.37868912368429,
+        107.50897246757228
+      ],
+      [
+        16.377524655629188,
+        107.6047673281802
+      ],
+      [
+        16.469998552853827,
+        107.60600005470782
+      ],
+      [
+        16.471169957843305,
+        107.51015997670457
+      ]
+    ],
+    "source_revision": "15db1cc0babbe3e570aa9fb582823c533504c971",
+    "source_version": "GEOID-Flood v1.1",
+    "source_products": {
+      "sar": [
+        "S1C_IW_GRDH_1SDV_20251026T224247_20251026T224316_004739_0095BE_A978_COG"
+      ],
+      "optical": [
+        "S2B_MSIL2A_20250424T031519_N0511_R118_T48QYD_20250424T054133"
+      ],
+      "cloud": [
+        "S2B_MSIL2A_20250424T031519_N0511_R118_T48QYD_20250424T054133"
+      ]
+    },
+    "source_split": "train",
+    "input_sha256": {
+      "EMSR848-7-26_s1rtc_post_20251026T224247.tif": "fdbf4d992b61c6a428025e22426a8cc8dc3d52c738ff2d7c9594ebd6859d703b",
+      "EMSR848-7-26_s2l2a_pre_20250424T000000.tif": "f52053e0501e2cbfe4ba17bd1b30b2787fd17184dbc6a7cc5097531d06af7479",
+      "EMSR848-7-26_cloudmask_pre_20250424T000000.tif": "0661a034c7e276ce4415ef9c6768f397176367ec2ac1b5584eb9d31f5924d451"
+    },
+    "deployed_inputs": {
+      "sar": "resources/inputs/EMSR848-7-26_s1rtc_post_20251026T224247.tif",
+      "optical": "resources/inputs/EMSR848-7-26_s2l2a_pre_20250424T000000.tif",
+      "cloud": "resources/inputs/EMSR848-7-26_cloudmask_pre_20250424T000000.tif"
+    },
+    "admission": "passed_rtc_input_qa",
+    "input_contract": "pre-event optical + post-event RTC fusion",
+    "evaluation_role": "EMSR848 regional demonstration only; no independent local accuracy established",
+    "caveats": [
+      "Pre-event optical imagery is months older than the radar observation; seasonal and land-cover changes may affect predictions.",
+      "Input QA establishes usable model inputs, not confirmed flooding or local model accuracy.",
+      "One 10.24 km tile covers part of the locality, not an administrative boundary or the entire city."
+    ],
+    "reference_note": {
+      "vi": "Ảnh quang học tham chiếu ngày 24/04/2025 cách ảnh radar nhiều tháng; thay đổi mùa và bề mặt có thể ảnh hưởng dự đoán. Chưa có kiểm chứng độ chính xác riêng cho ô ảnh này.",
+      "en": "The optical reference from 24 Apr 2025 is months older than the radar observation; seasonal and land-cover changes can affect predictions. Local accuracy has not been established."
+    },
+    "rtc_valid_fraction": 1.0,
+    "optical_clear_fraction": 1.0,
+    "checks": [
+      "Pinned source member provenance and SHA-256",
+      "VV/VH and B02/B03/B04/B08/B11/B12 channel order",
+      "Identical georeferenced optical/cloud/RTC grids",
+      "Optical precedes selected flood event; radar observes selected event",
+      "Finite float32 nine-channel features; >99.8% valid positive RTC",
+      "Cloud mask matches optical source products; clear optical pixels available",
+      "Tile contains the intended locality centre; no labels loaded"
+    ]
+  },
+  {
+    "key": "EMSR848-3-58",
+    "event_id": "EMSR848",
+    "event_name": "Mưa lũ tháng 10/2025",
+    "event_name_en": "October 2025 flooding",
+    "country": "Việt Nam",
+    "place": "Hội An",
+    "place_slug": "HoiAn",
+    "area_name": "Phố cổ và phía tây",
+    "area_name_en": "Old town and west",
+    "optical_utc": "2025-03-02T03:05:39+00:00",
+    "optical_local": "02/03/2025 10:05",
+    "post_utc": "2025-10-27T22:36:08+00:00",
+    "post_local": "28/10/2025 05:36",
+    "optical_radar_gap_days": 239.81283564814814,
+    "post_file": "EMSR848-3-58_s1rtc_post_20251027T223608.tif",
+    "bounds_wgs84": [
+      108.24300243057266,
+      15.820710290169783,
+      108.33977650466781,
+      15.914377321332381
+    ],
+    "footprint_wgs84": [
+      [
+        15.820710290169783,
+        108.24425996470669
+      ],
+      [
+        15.821902756478478,
+        108.33977650466781
+      ],
+      [
+        15.914377321332381,
+        108.33856243015197
+      ],
+      [
+        15.913177528374105,
+        108.24300243057266
+      ]
+    ],
+    "source_revision": "15db1cc0babbe3e570aa9fb582823c533504c971",
+    "source_version": "GEOID-Flood v1.1",
+    "source_products": {
+      "sar": [
+        "S1A_IW_GRDH_1SDV_20251027T223608_20251027T223637_061617_07B27B_A4A1_COG"
+      ],
+      "optical": [
+        "S2B_MSIL2A_20250302T030539_N0511_R075_T48PZC_20250302T055350",
+        "S2B_MSIL2A_20250302T030539_N0511_R075_T49PBT_20250302T055350"
+      ],
+      "cloud": [
+        "S2B_MSIL2A_20250302T030539_N0511_R075_T48PZC_20250302T055350",
+        "S2B_MSIL2A_20250302T030539_N0511_R075_T49PBT_20250302T055350"
+      ]
+    },
+    "source_split": "train",
+    "input_sha256": {
+      "EMSR848-3-58_s1rtc_post_20251027T223608.tif": "d233b44f7e4855c8c01a95733047302db8751b755b26b910f132ac8795b526d2",
+      "EMSR848-3-58_s2l2a_pre_20250302T030539.tif": "c94545aa119778c228b662e5561efa9594aa36082342fa728d91dc9596bab85d",
+      "EMSR848-3-58_cloudmask_pre_20250302T030539.tif": "8b368f422be869e002febd6c98c502b18e25392c4cd822bacb04f9730a2ab9bb"
+    },
+    "deployed_inputs": {
+      "sar": "resources/inputs/EMSR848-3-58_s1rtc_post_20251027T223608.tif",
+      "optical": "resources/inputs/EMSR848-3-58_s2l2a_pre_20250302T030539.tif",
+      "cloud": "resources/inputs/EMSR848-3-58_cloudmask_pre_20250302T030539.tif"
+    },
+    "admission": "passed_rtc_input_qa",
+    "input_contract": "pre-event optical + post-event RTC fusion",
+    "evaluation_role": "EMSR848 regional demonstration only; no independent local accuracy established",
+    "caveats": [
+      "Pre-event optical imagery is months older than the radar observation; seasonal and land-cover changes may affect predictions.",
+      "Input QA establishes usable model inputs, not confirmed flooding or local model accuracy.",
+      "One 10.24 km tile covers part of the locality, not an administrative boundary or the entire city."
+    ],
+    "reference_note": {
+      "vi": "Ảnh quang học tham chiếu ngày 02/03/2025 cách ảnh radar nhiều tháng; thay đổi mùa và bề mặt có thể ảnh hưởng dự đoán. Chưa có kiểm chứng độ chính xác riêng cho ô ảnh này.",
+      "en": "The optical reference from 02 Mar 2025 is months older than the radar observation; seasonal and land-cover changes can affect predictions. Local accuracy has not been established."
+    },
+    "rtc_valid_fraction": 1.0,
+    "optical_clear_fraction": 0.9952058792114258,
+    "checks": [
+      "Pinned source member provenance and SHA-256",
+      "VV/VH and B02/B03/B04/B08/B11/B12 channel order",
+      "Identical georeferenced optical/cloud/RTC grids",
+      "Optical precedes selected flood event; radar observes selected event",
+      "Finite float32 nine-channel features; >99.8% valid positive RTC",
+      "Cloud mask matches optical source products; clear optical pixels available",
+      "Tile contains the intended locality centre; no labels loaded"
+    ]
   }
 ]

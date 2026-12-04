@@ -24,17 +24,17 @@ def map_html(case, result=None, show_prediction=True, view_revision=0, *,
         (s, w), (n, e) = image_bounds
         coordinates = [[w, n], [e, n], [e, s], [w, s]]
     english = language == 'en'
-    area = case['area_name'].lower().replace('phía ', '')
+    area = case['area_name'].replace('Phía ', '')
     if english:
-        area = {'tây nam': 'Southwest', 'tây bắc': 'Northwest',
-                'đông bắc': 'Northeast'}.get(area, area)
+        area = case.get('area_name_en', {'tây nam': 'Southwest', 'tây bắc': 'Northwest',
+                'đông nam': 'Southeast', 'đông bắc': 'Northeast'}.get(area, area))
     data = {
         'key': str(maptiler_api_key or '').strip(),
         'bounds': [[west, south], [east, north]],
         'footprint': {'type': 'Feature', 'properties': {},
                       'geometry': {'type': 'Polygon', 'coordinates': [ring]}},
         'prediction': image, 'coordinates': coordinates,
-        'title': f'Thanh Hóa — {area}', 'revision': int(view_revision),
+        'title': f"{case['place']} — {area}", 'revision': int(view_revision),
         'language': 'en' if english else 'vi',
         'loading': 'Loading map…' if english else 'Đang tải bản đồ…',
         'failure': ('The online map could not load. Check the connection, key or quota.'

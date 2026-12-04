@@ -14,7 +14,8 @@ from PIL import Image,ImageDraw,ImageFont
 from demo_io import png_bytes, LEGACY_COLORS as COLORS
 from map_view import map_html
 
-EN = {'Bản đồ ngập Việt Nam': 'Vietnam flood map',
+EN = {'Mưa lũ tháng 9/2024': 'September 2024 flooding',
+ 'Bản đồ ngập Việt Nam': 'Vietnam flood map',
  'Bản thử nghiệm': 'Prototype',
  'Bản đồ': 'Map',
  'Ảnh vệ tinh': 'Satellite images',
@@ -507,7 +508,38 @@ def translate(text,language):
     return EN.get(text,text) if language=='en' else text
 
 def area_name(name,language):
-    return AREAS[name] if language=='en' else name.replace('Phía ','')
+    return AREAS.get(name,name) if language=='en' else name.replace('Phía ','')
+
+
+def case_message(key, language, observation, case_count, **values):
+    """Scope dates and claims to the selected observation in both languages."""
+    case = observation
+    english = language == 'en'
+    optical = local_date(case['optical_local'], language)
+    radar = local_date(case['post_local'], language)
+    if key == 'coverage':
+        return (f"{case_count} ô ảnh tại {case['place']}; không phải ranh hành chính hoặc toàn địa phương."
+                if not english else
+                f"{case_count} image tile(s) in {case['place']}; not administrative or city-wide coverage.")
+    if key == 'observation_note':
+        return (f'Kết quả mô tả lần quan sát radar {radar} (GMT+7). Cần kiểm chứng trước khi dùng; không phản ánh tình hình ngập hiện tại.'
+                if not english else
+                f'Results describe the radar observation on {radar} (GMT+7). Verify before use; these are not current flood conditions.')
+    if key == 'image_timing':
+        return (f'Quang học: {optical}; radar: {radar} (GMT+7). Ảnh tham chiếu trước đợt lũ không chứng minh mọi nơi đều khô. Hai cảm biến khác nhau nên không so màu trực tiếp để kết luận ngập.'
+                if not english else
+                f'Optical: {optical}; radar: {radar} (GMT+7). Pre-event reference imagery does not establish that every location was dry. The sensors differ; do not compare their colors directly to establish flooding.')
+    if key == 'model_scope':
+        return (f"ResNet-18 U-Net kết hợp quang học và radar RTC, checkpoint epoch 9. {case['place']} · {case['event_id']} dùng cho demo; kết quả không phải kiểm tra xác nhận độc lập."
+                if not english else
+                f"Optical + RTC fusion ResNet-18 U-Net, epoch 9 checkpoint. {case['place']} · {case['event_id']} is a demo observation; results are not independent confirmation-test evidence.")
+    if key == 'reference_timing' and 'reference_note' in case:
+        return case['reference_note']['en' if english else 'vi']
+    if key == 'validation':
+        return ('Validation RTC: macro IoU ngập 41,09%; pooled IoU 55,43% trên 14 sự kiện. Đây không phải độ chính xác riêng tại khu vực đang chọn hay kiểm tra xác nhận độc lập.'
+                if not english else
+                'RTC validation: macro flood IoU 41.09%; pooled IoU 55.43% across 14 events. These are not accuracy scores for the selected area or independent confirmation-test results.')
+    return message(key, language, **values)
 
 def local_date(value,language):
     if language=='vi':return value
@@ -518,11 +550,11 @@ def localized_map(case,result,show_prediction,language,view_revision=0,*,maptile
     if language=='en':
         markup=markup.replace('Nền bản đồ xung quanh chưa tải được; nền khu vực phân tích và kết quả vẫn được giữ.', 'The surrounding basemap could not load; the analysis-area background and prediction are retained.')
     if language=='en':
-        old=html.escape(f"Thanh Hóa — {case['area_name'].lower()}")
-        new=html.escape(f"Thanh Hóa — {area_name(case['area_name'],language)}")
+        old=html.escape(f"{case['place']} — {case['area_name']}")
+        new=html.escape(f"{case['place']} — {case.get('area_name_en', area_name(case['area_name'],language))}")
         markup=markup.replace(json.dumps(old),json.dumps(new))
         markup=markup.replace('<html lang="vi">','<html lang="en">')
-        markup=markup.replace('Bản đồ khu vực Thanh Hóa và lớp nghi ngập','Thanh Hóa study area and suspected flooding')
+        markup=markup.replace(f"Bản đồ khu vực {html.escape(case['place'])} và lớp nghi ngập",f"{html.escape(case['place'])} study area and suspected flooding")
         markup=markup.replace('Nền địa danh chưa tải được. Kiểm tra Internet; ranh khu vực và lớp kết quả vẫn được giữ.',
                               'The basemap could not load. Check your connection; the study boundary and prediction are retained.')
     return markup

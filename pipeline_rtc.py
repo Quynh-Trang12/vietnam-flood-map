@@ -23,7 +23,7 @@ BANDS = [2,3,4,8,11,12]  # Training contract: B02/B03/B04/B08/B11/B12 (one-based
 from map_export import prediction_map
 
 CHECKPOINT = ROOT/'resources/model/selected.pt' if DEPLOYED else PROJECT/'03-Data-and-Models/Models/Experimental/Expanded-Flood-Ablation/expanded_winner/selected.pt'
-EXPORT_VERSION = 'geographic-png-analysis-only-v2'
+EXPORT_VERSION = 'geographic-png-regional-v3'
 MODEL_SHA = '8d41bd9ee0c8dda7cda28ae173e4fa8fddb4bc5f2a006bf2770cb7cbeb5198aa'
 EVALUATION = ROOT/'resources/model/comparison.json' if DEPLOYED else PROJECT/'02-Research-and-Evidence/Evidence/Model-Evaluation/GRD-RTC-Native/comparison.json'
 PALETTE = np.array([[215,227,234], [29,78,216], [6,182,212], [168,38,195]], dtype='uint8')
@@ -81,6 +81,9 @@ def read_inputs(case):
             masks[slot] = mask.all(0) if mask.ndim == 3 else mask
             profiles[slot] = src.profile
         hashes[Path(path).name] = sha256(path)
+        expected = case['input_sha256'].get(Path(path).name)
+        if expected is not None and hashes[Path(path).name] != expected:
+            raise ValueError(f'{slot} image differs from admitted input.')
     profile = profiles['sar']
     if profile['count'] != 2 or profile['crs'] is None:
         raise ValueError('Expected georeferenced VV/VH RTC input.')
@@ -124,7 +127,12 @@ def infer(case, model, device):
     scores = evidence['metrics']['rtc']['native']
     meta = dict(case_id=case['key'], event_id=case['event_id'], country=case['country'],
                 place=case['place'], area_name=case['area_name'], pre_local=case['optical_local'],
-                post_local=case['post_local'], pre_date='20240810T032519', post_date='20240912T225139',
+                post_local=case['post_local'],
+                pre_date=(datetime.fromisoformat(case['optical_utc']).strftime('%Y%m%dT%H%M%S') if 'optical_utc' in case
+                          else Path(case['rtc_paths']['optical']).stem.rsplit('_',1)[-1]),
+                post_date=datetime.fromisoformat(case['post_utc']).strftime('%Y%m%dT%H%M%S'),
+                source_revision=case['source_revision'], source_version=case['source_version'],
+                source_products=case['source_products'], evaluation_role=case['evaluation_role'],
                 model='RTC fusion ResNet-18 U-Net · epoch 9', model_sha256=MODEL_SHA,
                 operating_point='three-class argmax; no calibrated threshold', flood_class=2,
                 class_codes={'0':'land / non-water','1':'permanent water','2':'flood','255':'missing RTC observation'},
@@ -143,9 +151,9 @@ def infer(case, model, device):
                 optical_clear_fraction=float(clear.mean()), device=str(device),
                 generated_utc=datetime.now(timezone.utc).isoformat(),
                 limitations=['Research estimate; verify before reporting.',
-                            'EMSR754 is exposed development data, not independent confirmation.',
+                            case['evaluation_role'],
                             'Reference labels are never opened during inference.',
-                            'Cloudy optical pixels are zeroed; RTC may still support prediction.'])
+                            'Cloudy optical pixels are zeroed; RTC may still support prediction.'] + case.get('caveats', []))
     meta['analysis_seconds'] = time.perf_counter()-started
     return dict(prediction=prediction, profile=profile, metadata=meta, areas=areas,
                 features=features, valid=valid, clear=clear)

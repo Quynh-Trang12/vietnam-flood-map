@@ -15,7 +15,7 @@ from rasterio.transform import from_origin
 from rasterio.warp import transform_bounds
 from rasterio.transform import array_bounds
 
-from map_view import TILE_URL, colorize
+from map_view import colorize
 from map_assets import prepared_map
 from demo_io import geometry_key
 
@@ -23,6 +23,9 @@ ORIGIN = math.pi * 6378137
 MAP_SIZE = (1024, 1024)
 CANVAS_SIZE = (1088, 1344)
 MAP_OFFSET = (32, 108)
+# Offline references keep their original OSM France source. The interactive
+# MapTiler template requires a browser key and cannot build reference snapshots.
+REFERENCE_TILE_URL = 'https://a.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png'
 
 
 class BasemapUnavailable(RuntimeError):
@@ -32,7 +35,7 @@ class BasemapUnavailable(RuntimeError):
 @lru_cache(maxsize=256)
 def tile_png(z, x, y, cache_hour):
     """Reuse tiles for one hour without writing over source imagery or evidence."""
-    request = Request(TILE_URL.format(z=z,x=x,y=y), headers={
+    request = Request(REFERENCE_TILE_URL.format(z=z,x=x,y=y), headers={
         'User-Agent':'FloodMappingResearchDemo/1.0 (local educational map export)'})
     with urlopen(request, timeout=15) as response:
         payload = response.read(2_000_001)
@@ -153,7 +156,8 @@ def prediction_map(result, language='vi'):
     draw.text((width-41,10),'N',fill='#172B40',font=font)
     canvas=Image.new('RGB',CANVAS_SIZE,'white');canvas.paste(geographic.convert('RGB'),MAP_OFFSET)
     draw=ImageDraw.Draw(canvas);meta=result['metadata']
-    title='Bản đồ vùng ngập dự đoán — Thanh Hóa' if language=='vi' else 'Predicted flood map — Thanh Hóa'
+    title=(f"Bản đồ vùng ngập dự đoán — {meta['place']}" if language=='vi' else
+           f"Predicted flood map — {meta['place']}")
     draw.text((32,20),title,fill='#172B40',font=ImageFont.truetype(font_path,26))
     observed=meta['post_local'] if language=='vi' else datetime.strptime(meta['post_local'],'%d/%m/%Y %H:%M').strftime('%d %b %Y %H:%M')
     caption=(f"{meta['case_id']} · Quan sát radar: {observed} GMT+7" if language=='vi' else
@@ -180,7 +184,7 @@ def prediction_map(result, language='vi'):
     buffer=io.BytesIO();canvas.save(buffer,format='PNG',compress_level=3)
     info=dict(crs='EPSG:3857',transform=list(transform)[:6],map_pixel_size=list(MAP_SIZE),map_offset=list(MAP_OFFSET),canvas_size=list(CANVAS_SIZE),
               extent_mode='analysis-footprint-only',outside_footprint='white',
-              basemap_url_template=TILE_URL,zoom=indices[0][0],tile_indices=[list(i) for i in indices],
+              basemap_url_template=REFERENCE_TILE_URL,zoom=indices[0][0],tile_indices=[list(i) for i in indices],
               class_colors={'1':[29,78,216,215],'2':[6,182,212,215],'255':[168,38,195,225]},
               bounds=list(array_bounds(height,width,transform)),context='Prepared reference basemap; historical radar-derived prediction')
     return buffer.getvalue(),info

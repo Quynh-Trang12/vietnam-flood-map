@@ -1,11 +1,13 @@
 """Map workspace for Vietnamese post-flood report preparation."""
 import time
 import json
+import html
+from datetime import datetime
 from pathlib import Path
 import streamlit as st
 from pipeline_rtc import catalogue, infer, load_model, model_signature, source_images, EXPORT_VERSION
 from functools import partial
-from bilingual_support import translate, area_name, local_date, localized_map, localized_bundle, message, radar_legend
+from bilingual_support import translate, area_name, local_date, localized_map, localized_bundle, message, case_message, radar_legend
 ROOT = Path(__file__).resolve().parent
 if st.query_params.get('demo') == '1' and not st.session_state.get('client_demo_initialized'):
     st.session_state.setdefault('selected_area', 1)
@@ -16,7 +18,7 @@ language_changed = st.session_state.get('last_language', language) != language
 tr = partial(translate, language=language)
 ui = partial(message, language=language)
 if language_changed:
-    st.session_state.pop(f'area_{language}', None)
+    st.session_state.pop(f'regional_event_{language}', None)
     st.session_state.pop('workspace-tab', None)
     st.session_state.tab_default = st.session_state.get('logical_tab', 0)
 st.session_state.last_language = language
@@ -69,17 +71,37 @@ cases = catalogue()
 if not cases:
     st.warning(tr('Chưa có cặp ảnh Việt Nam đạt kiểm tra đầu vào. Không thể chạy phân tích bằng ảnh chưa phù hợp.'))
     st.stop()
+events = list(dict.fromkeys((case['place'], case['event_id']) for case in cases))
+event_cases = {event: [case for case in cases if (case['place'], case['event_id']) == event] for event in events}
+event_options = {event: f"{event[0]} · {datetime.strptime(event_cases[event][0]['post_local'], '%d/%m/%Y %H:%M').strftime('%m/%Y')}"
+                 for event in events}
+
+def event_label(event):
+    first = event_cases[event][0]
+    name = first.get('event_name_en', tr(first['event_name'])) if language == 'en' else first['event_name']
+    return f"{first['place']} — {name}"
+
 with st.sidebar:
     with st.container(key='sidebar-layout', gap='small'):
         with st.container(key='brand'):
             st.header(tr('Flood Mapping'), icon=':material/water:')
         with st.container(key='sidebar-scope'):
-            st.selectbox(tr('Đợt mưa lũ'), [tr('Tháng 9/2024 — Thanh Hóa')], key='event')
-            index = st.pills(tr('Khu vực muốn xem'), list(range(len(cases))), format_func=lambda i: area_name(cases[i]['area_name'], language), default=st.session_state.get('selected_area', 0), required=True, key=f'area_{language}', wrap=True, width='stretch')
+            selected_event = st.session_state.get('selected_event', events[0])
+            event_index = events.index(selected_event) if selected_event in events else 0
+            event = st.selectbox('Địa điểm · đợt lũ' if language == 'vi' else 'Location · flood event', events, index=event_index, format_func=event_options.__getitem__, key=f'regional_event_{language}')
+            st.session_state.selected_event = event
+            cases = event_cases[event]
+            area_widget_key = f'area_{event[0]}_{event[1]}_{language}'
+            if language_changed:
+                st.session_state.pop(area_widget_key, None)
+            area_labels = [row.get('area_name_en', area_name(row['area_name'], language))
+                           if language == 'en' else area_name(row['area_name'], language) for row in cases]
+            index = st.pills(tr('Khu vực muốn xem'), list(range(len(cases))), format_func=area_labels.__getitem__, default=min(st.session_state.get('selected_area', 0), len(cases)-1), required=True, key=area_widget_key, wrap=True, width='stretch')
         st.session_state.selected_area = index
         case = cases[index]
+        ui = partial(case_message, language=language, observation=case, case_count=len(cases))
         if st.session_state.get('case_key') != case['key']:
-            for key in ('result', 'bundle', 'error'):
+            for key in ('result', 'bundle', 'error', 'localized_bundles', 'export_token', 'source_image_bytes', 'source_image_token'):
                 st.session_state.pop(key, None)
             st.session_state.case_key = case['key']
         with st.container(key='sidebar-dates'):
@@ -95,7 +117,8 @@ with st.container(key='app-header'):
     with heading:
         with st.container(key='title-block', gap='small'):
             st.title(tr('Bản đồ ngập Việt Nam'))
-            st.html(tr('<div class="workspace-subtitle">Thanh Hóa – Mưa lũ tháng 9/2024</div><p class="mobile-scope-hint">Mở thanh bên từ mép trái để chọn khu vực và chạy phân tích.</p>'))
+            hint = 'Mở thanh bên từ mép trái để chọn khu vực và chạy phân tích.' if language == 'vi' else 'Open the sidebar from the left edge to choose an area and run the analysis.'
+            st.html(f'<div class="workspace-subtitle">{html.escape(event_label(event))}</div><p class="mobile-scope-hint">{hint}</p>')
     with status:
         with st.container(horizontal=True, vertical_alignment='center', key='language-controls'):
             st.segmented_control('Language / Ngôn ngữ', ['vi', 'en'], format_func=lambda code: code.upper(), default=None if 'language' in st.session_state else 'vi', required=True, key='language', label_visibility='collapsed', width='content')
@@ -135,7 +158,7 @@ with tabs[0]:
                 show = st.session_state.get('overlay', True)
                 with st.container(key='map-canvas', height='stretch', border=False):
                     st.html(interaction_controls(language, [[case['bounds_wgs84'][1],case['bounds_wgs84'][0]],[case['bounds_wgs84'][3],case['bounds_wgs84'][2]]]), unsafe_allow_javascript=True)
-                    st.iframe(localized_map(case, result, show and result is not None, language, maptiler_api_key=maptiler_api_key), height='stretch', alt=tr('Bản đồ Thanh Hóa có địa danh, ranh khu vực khảo sát và lớp AI nghi ngập'))
+                    st.iframe(localized_map(case, result, show and result is not None, language, maptiler_api_key=maptiler_api_key), height='stretch', alt=f"{case['place']} — " + ('Bản đồ khu vực và lớp ngập dự đoán' if language == 'vi' else 'Study area and predicted flood map'))
                 st.html(radar_legend(language))
             with st.container(key='map-note'):
                 st.caption(tr('Phóng to hoặc kéo bản đồ để nhận biết địa điểm. Khu vực phân tích dùng nền tham chiếu đã chuẩn bị; bản đồ xung quanh cần Internet. © OpenStreetMap / OpenStreetMap France.'))
@@ -162,7 +185,8 @@ with tabs[0]:
                             with st.spinner(ui('packaging_map')):
                                 st.session_state.localized_bundles[language] = localized_bundle(result, language)
                         st.session_state.bundle = st.session_state.localized_bundles[language]
-                        st.download_button(tr('Tải kết quả'), st.session_state.bundle, file_name=f'ThanhHoa_{case['key']}_20240913_{language}.zip', mime='application/zip', icon=':material/download:', width='stretch', key='download', on_click='ignore')
+                        observation_date = datetime.strptime(case['post_local'], '%d/%m/%Y %H:%M').strftime('%Y%m%d')
+                        st.download_button(tr('Tải kết quả'), st.session_state.bundle, file_name=f"{case.get('place_slug', 'ThanhHoa')}_{case['key']}_{observation_date}_{language}.zip", mime='application/zip', icon=':material/download:', width='stretch', key='download', on_click='ignore')
                     except Exception as exc:
                         st.error(tr('Chưa tạo được gói tải xuống; kết quả phân tích vẫn được giữ.'))
                         if st.button(tr('Thử tạo lại gói tải xuống'), key='retry-export'):
@@ -211,7 +235,8 @@ with tabs[2]:
                 with st.container(key='source-origin'):
                     st.markdown(tr('**Nguồn ảnh và quyền sử dụng**'))
                     st.markdown(ui('source_origin'))
-                    st.markdown(tr('[Dataset GEOID-Flood](https://huggingface.co/datasets/links-ads/geoid-flood) · [Đợt lũ trên Copernicus](https://mapping.emergency.copernicus.eu/activations/EMSR754/)'))
+                    activation_label = 'Đợt lũ trên Copernicus' if language == 'vi' else 'Copernicus flood activation'
+                    st.markdown(f"[GEOID-Flood](https://huggingface.co/datasets/links-ads/geoid-flood) · [{activation_label}](https://mapping.emergency.copernicus.eu/activations/{case['event_id']}/)")
             with verification:
                 with st.container(key='source-verification'):
                     st.markdown(tr('**Phạm vi và kiểm tra đầu vào**'))

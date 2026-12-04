@@ -58,13 +58,13 @@ def map_html(case,result=None,show_prediction=True,view_revision=0,*,maptiler_ap
     css=(ROOT/'assets/leaflet.css').read_text()
     js=(ROOT/'assets/leaflet.js').read_text()
     fonts=(ROOT/'static/fonts/fonts.css').read_text().replace('.woff2','.ttf')
-    title=html.escape(f"Thanh Hóa — {case['area_name'].lower()}")
+    title=html.escape(f"{case['place']} — {case['area_name']}")
     return f'''<!doctype html><html lang="vi" data-view-revision="{int(view_revision)}"><head><meta charset="utf-8"><style>{fonts}
 {css}
 html,body{{margin:0;height:100%;font-family:"Be Vietnam Pro",sans-serif}}#map{{height:100%;min-height:0;background:#e8eeec}}
 .leaflet-container{{font:13px/1.5 "Be Vietnam Pro",sans-serif}}.map-note{{background:white;padding:8px 12px;color:#193c44;max-width:240px;border-radius:4px}}
 #status{{display:none;background:#fff8df;padding:8px;position:absolute;bottom:30px;left:12px;z-index:800;font-size:13px;max-width:280px}}
-</style></head><body><div id="map" role="region" aria-label="Bản đồ khu vực Thanh Hóa và lớp nghi ngập"></div>
+</style></head><body><div id="map" role="region" aria-label="Bản đồ khu vực {html.escape(case['place'])} và lớp nghi ngập"></div>
 <div id="status">{html.escape(status_message)}</div>
 <script>{js}</script><script>
 const map=L.map('map',{{scrollWheelZoom:false}}).fitBounds({json.dumps(bounds)},{{padding:[24,24]}});
